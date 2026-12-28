@@ -2,9 +2,11 @@
 
 # DataCon 2025 · A virtual screening study
 
-**None of the 814 candidates met all 13 criteria.** The strongest candidates met 10. Our team, Kvadriceps, reported this negative result and published the tables and tests behind it.
+**None of the 814 candidates met all 13 criteria.** Our team, Kvadriceps, reported this negative result and published the tables and tests behind it.
 
-[Team slides · PDF, Russian](pres_datacon2025.pdf) · [Full report · Russian](REPORT.ru.md) · [Checks for the reported counts](tests/test_reported_numbers.py)
+![Number of candidates by criteria met. The largest group, 264 candidates, met seven. No candidate met more than ten.](docs/preview/counts-en.png)
+
+Of the 814 candidates, **23 met ten criteria**, the highest count in the study. The most common result was seven, with 264 candidates. The chart counts each row of the [saved table](step_04_hit_selection/results/panels/ligands_descriptors.parquet) once using the [13 rules in the tests](tests/test_reported_numbers.py).
 
 ## What we learned
 
@@ -23,3 +25,5 @@ uv run --no-project --python 3.12 --with pytest --with pyarrow pytest tests/test
 Look for the test `test_no_molecule_passes_every_strict_criterion`. A skipped test means the check did not run. Make sure the results table is present. The checks cover screening counts only. Training metrics and generation statistics are reported separately.
 
 [Study design](research.md) · [Workflow diagram](docs/diagrams/dyrk1a_pipeline.png) · [Continuous integration](.github/workflows/ci.yml) · [MIT license](LICENSE)
+
+[Team slides · PDF, Russian](pres_datacon2025.pdf) · [Full report · Russian](REPORT.ru.md)
