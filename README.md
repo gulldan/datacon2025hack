@@ -16,13 +16,13 @@ The criteria belong to this hackathon study. The results establish neither clini
 
 ## Check the result
 
-The [test suite](tests/test_reported_numbers.py) recomputes counts from the [stored results table](step_04_hit_selection/results/panels/ligands_descriptors.parquet). This check needs no GPU. With [uv](https://docs.astral.sh/uv/) installed, run the following from the repository root.
+Maksim Kleshchenok [added automated checks](https://github.com/gulldan/datacon2025hack/commit/0f7929dc200a438ebb06c98f06d0cd3de77b5152) that recompute the counts from the [stored results table](step_04_hit_selection/results/panels/ligands_descriptors.parquet). You can run the checks without a GPU. With [uv](https://docs.astral.sh/uv/) installed, run the following from the repository root.
 
 ```bash
 uv run --no-project --python 3.12 --with pytest --with pyarrow pytest tests/test_reported_numbers.py -q -rs
 ```
 
-Look for the test `test_no_molecule_passes_every_strict_criterion`. A skipped test means the check did not run. Make sure the results table is present. The checks cover screening counts only. Training metrics and generation statistics are reported separately.
+The [test suite](tests/test_reported_numbers.py) includes [a check of the team’s main finding](https://github.com/gulldan/datacon2025hack/commit/fbe65708b06419818c48bc7b701edca4d7f64ebf), `test_no_molecule_passes_every_strict_criterion`. A skipped test means the check did not run. Make sure the results table is present. The tests check candidate counts and summary statistics from the saved table. Training metrics and generation statistics are reported separately.
 
 [Study design](research.md) · [Workflow diagram](docs/diagrams/dyrk1a_pipeline.png) · [Continuous integration](.github/workflows/ci.yml) · [MIT license](LICENSE)
 

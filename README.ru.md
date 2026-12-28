@@ -16,13 +16,13 @@
 
 ## Как проверить результат
 
-[Тесты](tests/test_reported_numbers.py) пересчитывают показатели по [сохранённой таблице](step_04_hit_selection/results/panels/ligands_descriptors.parquet). Видеокарта для этого не нужна. Если установлен [uv](https://docs.astral.sh/uv/), выполните команду из корня репозитория.
+Максим Клещенок [добавил автотесты](https://github.com/gulldan/datacon2025hack/commit/0f7929dc200a438ebb06c98f06d0cd3de77b5152), которые пересчитывают показатели по [сохранённой таблице](step_04_hit_selection/results/panels/ligands_descriptors.parquet). Видеокарта для этого не нужна. Если установлен [uv](https://docs.astral.sh/uv/), выполните команду из корня репозитория.
 
 ```bash
 uv run --no-project --python 3.12 --with pytest --with pyarrow pytest tests/test_reported_numbers.py -q -rs
 ```
 
-За итоговый вывод отвечает тест `test_no_molecule_passes_every_strict_criterion`. Если вы видите `skipped`, проверка не состоялась. Убедитесь, что таблица на месте. Тесты проверяют число кандидатов по критериям отбора. Метрики обучения и статистика генерации рассматриваются отдельно.
+В [наборе тестов](tests/test_reported_numbers.py) за [проверку основного вывода команды](https://github.com/gulldan/datacon2025hack/commit/fbe65708b06419818c48bc7b701edca4d7f64ebf) отвечает `test_no_molecule_passes_every_strict_criterion`. Если вы видите `skipped`, проверка не состоялась. Убедитесь, что таблица на месте. Тесты сверяют число кандидатов и сводные показатели по сохранённой таблице. Метрики обучения и статистика генерации рассматриваются отдельно.
 
 [Обоснование исследования](research.md) · [Схема работы](docs/diagrams/dyrk1a_pipeline.png) · [Автоматическая проверка](.github/workflows/ci.yml) · [Лицензия MIT](LICENSE)
 
